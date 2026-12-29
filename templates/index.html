@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="blush">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ site_name }} – Discover Your Next Read</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("bookhaven-theme");
+        if (saved === "blush" || saved === "lavender" || saved === "sage") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="container nav-bar" aria-label="Primary">
+      <a class="logo" href="/">
+        <span class="logo-icon" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="3" width="16" height="18" rx="3"/>
+            <line x1="8.5" y1="3" x2="8.5" y2="21"/>
+          </svg>
+        </span>
+        <span class="logo-text">{{ site_name}}</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a class="active" href="#home">Home</a></li>
+        <li><a href="#explore">Explore Books</a></li>
+        <li><a href="#genres">Genres</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <div class="theme-dots" role="group" aria-label="Pastel color theme">
+          <button class="swatch swatch-blush" type="button" data-set-theme="blush" title="Blush mist" aria-label="Blush theme"></button>
+          <button class="swatch swatch-lavender" type="button" data-set-theme="lavender" title="Lavender mist" aria-label="Lavender theme"></button>
+          <button class="swatch swatch-sage" type="button" data-set-theme="sage" title="Sage mist" aria-label="Sage theme"></button>
+        </div>
+        <a class="btn btn-white btn-sm" href="/add">+ Add book</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="container flashes" role="status" aria-live="polite" style="padding-top:20px;">
+          {% for category, message in messages %}
+            <div class="flash flash-{{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <!-- Hero Section -->
+    <section id="home" class="container hero">
+      <div>
+        <span class="sanctuary-pill">&#10022; Your gentle reading sanctuary</span>
+
+        <h1>Find Your Next Favourite <em>Book.</em></h1>
+
+        <p class="hero-subtitle">{{ tagline }}</p>
+
+        <div class="hero-actions">
+          <a class="btn btn-sage" href="#explore">Explore Books</a>
+          <a class="btn btn-white" href="/surprise">Surprise me gently</a>
+        </div>
+
+        <form class="search-pill" action="/search#explore" method="GET">
+          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <line x1="20" y1="20" x2="16.2" y2="16.2"/>
+          </svg>
+          <label class="sr-only" for="search-input">Search books</label>
+          <input
+            id="search-input"
+            type="text"
+            name="q"
+            placeholder="Search a title, author, or genre..."
+            value="{{ search_query }}"
+          >
+          <button class="btn btn-blush btn-sm" type="submit">Find</button>
+        </form>
+
+        <div class="hero-stats">
+          <span><strong>{{ total_books }}</strong> hand-picked reads</span>
+          <span><strong>{{ genres|length }}</strong> gentle genres</span>
+          <span><strong>100%</strong> free to explore</span>
+        </div>
+      </div>
+
+      <!-- Fanned pastel book covers -->
+      <div class="hero-art" aria-label="Featured reads">
+        <div class="art-halo" aria-hidden="true"></div>
+        <div class="cover-fan">
+          <a class="mini-cover mini-cover-left" href="/book/5">
+            <img class="mini-img" src="{{ url_for('static', filename='images/p5.jpg') }}" alt="Pride and Prejudice" onerror="this.remove()">
+            <div class="mini-cover-inner">
+              <span class="mini-genre">Romance</span>
+              <span class="mini-illustration" aria-hidden="true">
+                <svg width="36" height="36" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="20" cy="17" r="3.5"/>
+                  <path d="M20 10c1.8-2.4 4.8-2.4 4.8.6s-3 3.2-4.8 2.9"/>
+                  <path d="M20 10c-1.8-2.4-4.8-2.4-4.8.6s3 3.2 4.8 2.9"/>
+                  <path d="M13 17c-2.4-1.8-2.4-4.8.6-4.8s3.2 3 2.9 4.8"/>
+                  <path d="M27 17c2.4-1.8 2.4-4.8-.6-4.8s-3.2 3-2.9 4.8"/>
+                  <path d="M20 20.5v11"/>
+                  <path d="M20 27c2.5-2.5 5.5-2.5 6.5-.5"/>
+                  <path d="M20 29c-2.5-2.2-5.2-2.2-6-.4"/>
+                </svg>
+              </span>
+              <div class="mini-meta">
+                <strong class="mini-title">Pride and Prejudice</strong>
+                <span class="mini-author">Jane Austen</span>
+              </div>
+            </div>
+          </a>
+
+          <a class="mini-cover mini-cover-center" href="/book/8">
+            <div class="mini-cover-inner">
+              <span class="mini-genre">Fantasy</span>
+              <span class="mini-illustration" aria-hidden="true">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="20" cy="14" r="5"/>
+                  <path d="M9 24c2.2-1.8 4.4-1.8 6.6 0s4.4 1.8 6.6 0 4.4-1.8 6.6 0"/>
+                  <path d="M11 29c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0"/>
+                </svg>
+              </span>
+              <div class="mini-meta">
+                <strong class="mini-title">The House in the Cerulean Sea</strong>
+                <span class="mini-author">TJ Klune</span>
+              </div>
+            </div>
+          </a>
+
+          <a class="mini-cover mini-cover-right" href="/book/10">
+            <div class="mini-cover-inner">
+              <span class="mini-genre">Sci-Fi</span>
+              <span class="mini-illustration" aria-hidden="true">
+                <svg width="36" height="36" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M11 20h14v5a6 6 0 0 1-6 6h-2a6 6 0 0 1-6-6v-5Z"/>
+                  <path d="M25 22h2.5a2.5 2.5 0 0 1 0 5H25"/>
+                  <path d="M15 15c0-1.5 1-2 1-3.5"/>
+                  <path d="M20 15c0-1.5 1-2 1-3.5"/>
+                  <path d="M9 31h18"/>
+                </svg>
+              </span>
+              <div class="mini-meta">
+                <strong class="mini-title">Project Hail Mary</strong>
+                <span class="mini-author">Andy Weir</span>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <div class="quote-bubble">
+          &ldquo;Slow stories, warm tea, and pastel covers for unhurried evenings.&rdquo;
+        </div>
+      </div>
+    </section>
+
+    <!-- Genres Section -->
+    <section id="genres" class="section container">
+      <div class="section-head">
+        <div>
+          <p class="section-eyebrow">Browse softly</p>
+          <h2>Choose a Genre</h2>
+        </div>
+        <p class="section-note">Select a mood to filter the shelf without reloading.</p>
+      </div>
+
+      <div class="genre-grid">
+        <a
+          class="genre-card {% if not selected_genre and not search_query %}active{% endif %}"
+          href="/"
+          data-genre-link
+        >All Books</a>
+        {% for genre in genres %}
+          <a
+            class="genre-card {% if selected_genre and selected_genre.lower() == genre.lower() %}active{% endif %}"
+            href="/genre/{{ genre }}#explore"
+            data-genre-link
+          >{{ genre }}</a>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- Book Collection Section -->
+    <section id="explore" class="section container">
+      <div class="section-head">
+        <div>
+          <p class="section-eyebrow">Quiet shelf</p>
+          <h2>
+            {% if selected_genre %}
+              {{ selected_genre }} Books
+            {% elif search_query %}
+              Results for &ldquo;{{ search_query }}&rdquo;
+            {% else %}
+              Explore Books
+            {% endif %}
+          </h2>
+        </div>
+
+        <p class="section-note">
+          Showing <strong>{{ books|length }}</strong> {{ "book" if books|length == 1 else "books" }}
+          {% if selected_genre or search_query %}
+            <a class="clear-link" href="/">Clear Filters &times;</a>
+          {% endif %}
+        </p>
+      </div>
+
+      {% if books %}
+        <div class="book-grid">
+          {% for book in books %}
+            <article class="book-card" data-genre="{{ book.genre|lower|replace(' ', '-') }}">
+              <div class="cover-frame">
+                <div class="card-top">
+                  <span class="genre-label">{{ book.genre }}</span>
+                  <span class="rating-pill" aria-label="Rated {{ book.rating }} out of 5">
+                    &#9733; {{ book.rating }}
+                  </span>
+                </div>
+
+                <img class="book-img" src="{{ url_for('static', filename='images/p' ~ book.id ~ '.jpg') }}" alt="Cover of {{ book.title }}" onerror="this.remove()">
+                <h3 class="book-title">{{ book.title }}</h3>
+                <p class="book-author">{{ book.author }}</p>
+                <p class="book-desc">&ldquo;{{ book.description }}&rdquo;</p>
+
+                <div class="card-footer">
+                  <span class="year-label">{{ book.year }}</span>
+                  <div class="card-links">
+                    <a class="pill-link-plain" href="/book/{{ book.id }}/edit">Edit</a>
+                    <a class="pill-link" href="/book/{{ book.id }}">View Details &rarr;</a>
+                  </div>
+                </div>
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="empty-state">
+          <h3>No quiet matches yet</h3>
+          {% if search_query %}
+            <p>We couldn&rsquo;t find any books matching &ldquo;{{ search_query }}&rdquo;.</p>
+          {% else %}
+            <p>There are no books in &ldquo;{{ selected_genre }}&rdquo; yet.</p>
+          {% endif %}
+          <a class="btn btn-sage" href="/">Clear Filters</a>
+        </div>
+      {% endif %}
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section container">
+      <div class="about-panel">
+        <p class="section-eyebrow">About the project</p>
+        <h2>About {{ site_name }}</h2>
+        <p>
+          {{ site_name }} is a lightweight academic book discovery sanctuary built with Python,
+          Flask, HTML5, CSS3, and JavaScript. Filter by genre, search by title or author,
+          open full book notes, or let Python pick a gentle surprise read for your evening.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span class="footer-brand">{{ site_name }}</span> &middot; Discover Your Next Read
+    </div>
+  </footer>
+</body>
+</html>
