@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="blush">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find My Read – {{ site_name }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script>
+    try {
+      var t = localStorage.getItem("bookhaven-theme");
+      if (t) document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  </script>
+  <style>
+    .finder { max-width: 560px; margin: 40px auto; padding: 0 16px; text-align: center; }
+    .finder select { padding: 10px; margin: 6px; border-radius: 10px; }
+    .result-img { width: 180px; border-radius: 10px; }
+    #shuffle { display: none; font-size: 64px; }
+    #shuffle span { display: inline-block; animation: flip 0.4s linear infinite; }
+    @keyframes flip { to { transform: rotateY(360deg); } }
+  </style>
+</head>
+<body>
+  <main class="finder">
+    <a href="/">&larr; Home</a>
+    <h1>Find my next read</h1>
+
+    <form id="finder-form" action="/find">
+      <select name="genre" aria-label="Genre">
+        <option value="">Any genre</option>
+        {% for g in genres %}
+          <option {% if g == genre %}selected{% endif %}>{{ g }}</option>
+        {% endfor %}
+      </select>
+      <select name="rating" aria-label="Minimum rating">
+        {% for value, label in [("0", "Any rating"), ("4.5", "4.5 and up"), ("4.7", "4.7 and up")] %}
+          <option value="{{ value }}" {% if value == rating %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+      <select name="era" aria-label="Era">
+        {% for value, label in [("", "Any era"), ("classic", "Before 2000"), ("recent", "2000 onwards")] %}
+          <option value="{{ value }}" {% if value == era %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+      <p><button class="btn btn-sage" type="submit">{{ "Try another" if book else "Suggest a book" }}</button></p>
+      {% if book %}<input type="hidden" name="last" value="{{ book.id }}">{% endif %}
+    </form>
+
+    <div id="shuffle" role="status" aria-label="Finding a book"><span>&#128214;</span></div>
+
+    {% if book %}
+      <section id="result">
+        {% if not exact %}<p>No exact match, so here is the closest one.</p>{% endif %}
+        <img class="result-img" src="{{ url_for('static', filename='images/p' ~ book.id ~ '.jpg') }}" alt="" onerror="this.remove()">
+        <h2>{{ book.title }}</h2>
+        <p>{{ book.author }} &middot; {{ book.genre }} &middot; &#9733; {{ book.rating }} &middot; {{ book.year }}</p>
+        <p>{{ book.description }}</p>
+        <a class="btn btn-white" href="/book/{{ book.id }}">View details</a>
+      </section>
+    {% endif %}
+  </main>
+
+  <script>
+    var form = document.getElementById("finder-form");
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var result = document.getElementById("result");
+      if (result) result.style.display = "none";
+      document.getElementById("shuffle").style.display = "block";
+      setTimeout(function () { form.submit(); }, 1200);
+    });
+  </script>
+</body>
+</html>

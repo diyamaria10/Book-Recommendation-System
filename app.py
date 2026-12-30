@@ -403,6 +403,39 @@ def delete_book(book_id):
 def about():
     return "BookHaven helps you discover your next favourite read."
 
+# ---------- READ: Find a book using filters ----------
+@app.route("/find")
+def find_book():
+    genre = request.args.get("genre", "")
+    rating = request.args.get("rating", "0")
+    era = request.args.get("era", "")
+    book = None
+    exact = True
+
+    if request.args:  # the form was submitted
+        books = get_db().execute("SELECT * FROM books").fetchall()
+
+        def score(b):
+            """One point for each filter the book matches."""
+            points = 0
+            points += not genre or b["genre"] == genre
+            points += b["rating"] >= request.args.get("rating", 0, type=float)
+            points += (not era or (era == "classic" and b["year"] < 2000)
+                       or (era == "recent" and b["year"] >= 2000))
+            return points
+
+        if books:
+            best = max(score(b) for b in books)
+            matches = [b for b in books if score(b) == best]
+            last = request.args.get("last", type=int)
+            book = random.choice([b for b in matches if b["id"] != last] or matches)
+            exact = best == 3
+
+    return render_template(
+        "finder.html", site_name=SITE_NAME, genres=GENRES, book=book,
+        exact=exact, genre=genre, rating=rating, era=era,
+    )
+
 
 # Create books.db and seed starter books on startup
 init_db()
