@@ -75,7 +75,28 @@ SEED_BOOKS = [
      "The gothic tale of letters, shadows, and a centuries-old vampire."),
     ("The Shining", "Stephen King", "Horror", 1977, 4.6,
      "A chilling winter stay at an isolated mountain hotel."),
+         ("The Alchemist", "Paulo Coelho", "Fiction", 1988, 4.3,
+     "A shepherd follows a dream across the desert."),
+    ("The Hound of the Baskervilles", "Arthur Conan Doyle", "Mystery", 1902, 4.6,
+     "Sherlock Holmes faces a legendary hound on the moor."),
+    ("Jane Eyre", "Charlotte Brontë", "Romance", 1847, 4.6,
+     "A governess seeks love without giving up her self-respect."),
+    ("Harry Potter and the Philosopher's Stone", "J.K. Rowling", "Fantasy", 1997, 4.8,
+     "A boy discovers he is a wizard."),
+    ("The Martian", "Andy Weir", "Science Fiction", 2011, 4.7,
+     "A stranded astronaut fights to survive on Mars."),
+    ("The Da Vinci Code", "Dan Brown", "Thriller", 2003, 4.1,
+     "A museum murder leads to a trail of hidden clues."),
+    ("The 7 Habits of Highly Effective People", "Stephen R. Covey", "Self-Help", 1989, 4.4,
+     "Principles for personal and working life."),
+    ("Long Walk to Freedom", "Nelson Mandela", "Biography", 1994, 4.7,
+     "Mandela tells the story of his life and struggle."),
+    ("The Silk Roads", "Peter Frankopan", "History", 2015, 4.4,
+     "World history seen through the routes linking East and West."),
+    ("Frankenstein", "Mary Shelley", "Horror", 1818, 4.3,
+     "A scientist creates life and abandons it."),
 ]
+
 
 
 # ---------- Database Helpers ----------
