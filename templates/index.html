@@ -178,7 +178,7 @@
       </div>
 
 
-      <form action="{{ request.path }}#explore" method="GET" style="margin-bottom:16px;">
+      <form class="sort-bar" action="{{ request.path }}#explore" method="GET">
   {% if search_query %}
     <input type="hidden" name="q" value="{{ search_query }}">
   {% endif %}

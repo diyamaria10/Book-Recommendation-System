@@ -1172,6 +1172,38 @@ body {
 .mini-cover-inner:has(.mini-img) > :not(.mini-img) {
   display: none;
 }
+
+/* Sort dropdown */
+.sort-bar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.sort-bar select {
+  appearance: none;
+  -webkit-appearance: none;
+  font: inherit;
+  color: var(--ink);
+  padding: 10px 38px 10px 18px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23666' stroke-width='1.8'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E")
+    no-repeat right 16px center;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+  cursor: pointer;
+}
+
+.sort-bar select:focus-visible {
+  outline: 2px solid var(--ink-soft);
+  outline-offset: 2px;
+}
 @media (max-width: 600px) {
   .form-row {
     grid-template-columns: 1fr;
