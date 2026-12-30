@@ -177,6 +177,20 @@
         </p>
       </div>
 
+
+      <form action="{{ request.path }}#explore" method="GET" style="margin-bottom:16px;">
+  {% if search_query %}
+    <input type="hidden" name="q" value="{{ search_query }}">
+  {% endif %}
+  <label for="sort">Sort by</label>
+  <select id="sort" name="sort" onchange="this.form.submit()">
+    <option value="">Default</option>
+    {% for value, label in [("rating", "Top rated"), ("newest", "Newest"), ("title", "Title A–Z")] %}
+      <option value="{{ value }}" {% if request.args.get('sort') == value %}selected{% endif %}>{{ label }}</option>
+    {% endfor %}
+  </select>
+</form>
+
       {% if books %}
         <div class="book-grid">
           {% for book in books %}
