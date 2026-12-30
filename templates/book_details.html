@@ -85,6 +85,13 @@
 
         <p class="details-desc">&ldquo;{{ book.description }}&rdquo;</p>
 
+        {% set info = book_info.get(book.title) %}
+{% if info %}
+  <p><strong>Setting:</strong> {{ info[0] }}</p>
+  <p><strong>Themes:</strong> {{ info[1] }}</p>
+  <p><strong>Read it if you like:</strong> {{ info[2] }}</p>
+{% endif %}
+
         <div class="details-actions">
           <a class="btn btn-sage" href="/genre/{{ book.genre }}#explore">More {{ book.genre }}</a>
           <a class="btn btn-blush" href="/surprise">Surprise me again</a>

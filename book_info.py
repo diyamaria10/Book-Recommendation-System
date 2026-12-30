@@ -1,0 +1,23 @@
+# Extra details for each book: title -> (setting, themes, read it if you like...)
+BOOK_INFO = {
+    "To Kill a Mockingbird": ("Alabama, 1930s", "Justice, racism, childhood", "stories told through a child's eyes"),
+    "The Kite Runner": ("Afghanistan and the USA", "Friendship, guilt, redemption", "emotional family dramas"),
+    "And Then There Were None": ("An island off Devon, England", "Guilt, justice, suspicion", "puzzles that keep you guessing"),
+    "The Thursday Murder Club": ("A retirement village in Kent, England", "Friendship, ageing, crime", "cosy mysteries with humour"),
+    "Pride and Prejudice": ("England, early 1800s", "Love, class, first impressions", "witty slow-burn romance"),
+    "The Notebook": ("North Carolina, USA", "Lasting love, memory", "tender love stories"),
+    "The Hobbit": ("Middle-earth", "Courage, greed, adventure", "quests with dragons and dwarves"),
+    "The House in the Cerulean Sea": ("A magical island orphanage", "Found family, acceptance", "warm, comforting fantasy"),
+    "Dune": ("The desert planet Arrakis", "Power, ecology, destiny", "large, detailed worlds"),
+    "Project Hail Mary": ("Deep space", "Survival, science, friendship", "clever problem-solving"),
+    "The Silent Patient": ("London, England", "Trauma, obsession, secrets", "surprise endings"),
+    "Gone Girl": ("Missouri, USA", "Marriage, deception, media", "dark twists"),
+    "Atomic Habits": ("Non-fiction", "Habits, identity, small changes", "practical self-improvement"),
+    "Deep Work": ("Non-fiction", "Focus, productivity, distraction", "study and work strategies"),
+    "Becoming": ("Chicago and Washington, D.C.", "Family, identity, public life", "honest memoirs"),
+    "Steve Jobs": ("Silicon Valley, USA", "Innovation, leadership, ambition", "stories behind technology"),
+    "Sapiens": ("The whole of human history", "Evolution, culture, society", "big ideas"),
+    "The Diary of a Young Girl": ("Amsterdam, World War II", "Hope, war, growing up", "firsthand history"),
+    "Dracula": ("Transylvania and England", "Fear, the unknown, good and evil", "gothic classics"),
+    "The Shining": ("An isolated hotel in Colorado", "Isolation, addiction, family", "slow-building horror"),
+}
