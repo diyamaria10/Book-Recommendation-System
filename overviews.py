@@ -1,0 +1,23 @@
+# Short, spoiler-free overview for each book: title -> text
+OVERVIEWS = {
+    "To Kill a Mockingbird": "Scout Finch grows up in a small Alabama town where her father, a lawyer, defends a Black man accused of a serious crime. Through her eyes we see prejudice, kindness and what it means to do the right thing.",
+    "The Kite Runner": "Amir looks back on his boyhood in Kabul and his friendship with Hassan, the son of his father's servant. A moment when Amir fails his friend follows him for years, until he gets a chance to make amends.",
+    "And Then There Were None": "Ten strangers arrive on a small island at the invitation of a host they do not know. Accused of past crimes and cut off from the mainland, they begin to die one by one.",
+    "The Thursday Murder Club": "Four residents of a retirement village meet weekly to discuss old unsolved cases. When a real murder happens nearby, they decide to investigate it themselves.",
+    "Pride and Prejudice": "Elizabeth Bennet and her sisters face pressure to marry well. Her sharp first judgement of the proud Mr. Darcy is slowly put to the test.",
+    "The Notebook": "An elderly man reads a love story from a notebook to a woman in a care home. It follows Noah and Allie, who fall in love one summer and are later separated.",
+    "The Hobbit": "Bilbo Baggins enjoys a quiet life until a wizard and a company of dwarves pull him into a journey. Their goal is to win back treasure guarded by a dragon.",
+    "The House in the Cerulean Sea": "A lonely caseworker is sent to inspect an orphanage for magical children on a remote island. What he finds there makes him question his rules and his life.",
+    "Dune": "Young Paul Atreides moves with his family to Arrakis, a desert world and the only source of a precious spice. Betrayal forces him to survive among its people.",
+    "Project Hail Mary": "Ryland Grace wakes alone on a spacecraft with no memory of why he is there. As it returns, he learns that the future of Earth depends on him.",
+    "The Silent Patient": "Alicia Berenson is accused of killing her husband and then stops speaking. A psychotherapist becomes determined to find out why.",
+    "Gone Girl": "Amy Dunne disappears on her fifth wedding anniversary and suspicion falls on her husband, Nick. The story alternates between their two accounts of the marriage.",
+    "Atomic Habits": "James Clear explains how small, repeated actions add up to large changes. The book offers practical ways to build good habits and break bad ones.",
+    "Deep Work": "Cal Newport argues that focusing without distraction is a valuable and increasingly rare skill. He suggests routines for training it.",
+    "Becoming": "Michelle Obama describes her childhood in Chicago, her career and family, and her years as First Lady of the United States.",
+    "Steve Jobs": "Walter Isaacson's biography follows the Apple co-founder's life and work, showing both his creativity and his difficult personality.",
+    "Sapiens": "Yuval Noah Harari traces how Homo sapiens came to dominate the planet. He looks at language, farming, money, empires and science.",
+    "The Diary of a Young Girl": "Anne Frank records her life while hiding from the Nazis with her family in Amsterdam. She writes about fear, hope and growing up.",
+    "Dracula": "A young lawyer visits a count in Transylvania and discovers something terrifying. Told through diaries and letters, the story follows a group trying to stop him in England.",
+    "The Shining": "Jack Torrance takes a job as winter caretaker of an empty mountain hotel, bringing his wife and young son. As snow cuts them off, the hotel begins to affect him.",
+}

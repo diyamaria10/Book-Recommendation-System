@@ -46,7 +46,6 @@
           <button class="swatch swatch-lavender" type="button" data-set-theme="lavender" title="Lavender mist" aria-label="Lavender theme"></button>
           <button class="swatch swatch-sage" type="button" data-set-theme="sage" title="Sage mist" aria-label="Sage theme"></button>
         </div>
-        <a class="btn btn-white btn-sm" href="/add">+ Add book</a>
       </div>
     </nav>
   </header>
@@ -198,8 +197,7 @@
                 <div class="card-footer">
                   <span class="year-label">{{ book.year }}</span>
                   <div class="card-links">
-                    <a class="pill-link-plain" href="/book/{{ book.id }}/edit">Edit</a>
-                    <a class="pill-link" href="/book/{{ book.id }}">View Details &rarr;</a>
+                  <a class="pill-link" href="/book/{{ book.id }}">View Details &rarr;</a>
                   </div>
                 </div>
               </div>
@@ -222,12 +220,12 @@
     <!-- About Section -->
     <section id="about" class="section container">
       <div class="about-panel">
-        <p class="section-eyebrow">About the project</p>
+        <p class="section-eyebrow">About Us</p>
         <h2>About {{ site_name }}</h2>
         <p>
-          {{ site_name }} is a lightweight academic book discovery sanctuary built with Python,
-          Flask, HTML5, CSS3, and JavaScript. Filter by genre, search by title or author,
-          open full book notes, or let Python pick a gentle surprise read for your evening.
+  {{ site_name }} is a cosy corner for finding your next read. Search by title,
+  author or genre, open a book to read its overview, and discover similar books
+  you might enjoy. Not sure what to pick? Let Surprise Me choose for you.
         </p>
       </div>
     </section>

@@ -4,9 +4,11 @@ from pathlib import Path
 
 from flask import Flask, flash, g, redirect, render_template, request, url_for
 from book_info import BOOK_INFO
+from overviews import OVERVIEWS
 
 app = Flask(__name__)
 app.jinja_env.globals["book_info"] = BOOK_INFO
+app.jinja_env.globals["overviews"] = OVERVIEWS
 # Needed by Flask to show temporary flash messages (e.g., "Book added!")
 app.config["SECRET_KEY"] = "bookhaven-dev-secret-key"
 
@@ -279,8 +281,8 @@ def surprise_book():
     db = get_db()
     books = db.execute("SELECT * FROM books").fetchall()
     if not books:
-        flash("Add a book first to get a surprise recommendation.", "error")
-        return redirect(url_for("add_book"))
+        flash("No books are available yet.", "error")
+        return redirect(url_for("home"))
 
     book = random.choice(books)
     return render_template(
@@ -291,114 +293,6 @@ def surprise_book():
         recommendations=get_recommendations(db, book),
     )
 
-
-# ---------- CREATE: Add a New Book ----------
-@app.route("/add", methods=["GET", "POST"])
-def add_book():
-    if request.method == "POST":
-        data, errors = validate_book_form(request.form)
-        if errors:
-            for error in errors:
-                flash(error, "error")
-            return render_template(
-                "book_form.html",
-                site_name=SITE_NAME,
-                genres=GENRES,
-                mode="add",
-                book=data,
-            ), 400
-
-        db = get_db()
-        db.execute(
-            """
-            INSERT INTO books (title, author, genre, year, rating, description)
-            VALUES (?, ?, ?, ?, ?, ?)
-            """,
-            (
-                data["title"],
-                data["author"],
-                data["genre"],
-                data["year"],
-                data["rating"],
-                data["description"],
-            ),
-        )
-        db.commit()
-        flash(f'Added "{data["title"]}" to BookHaven.', "success")
-        return redirect(url_for("home") + "#explore")
-
-    return render_template(
-        "book_form.html",
-        site_name=SITE_NAME,
-        genres=GENRES,
-        mode="add",
-        book={},
-    )
-
-
-# ---------- UPDATE: Edit an Existing Book ----------
-@app.route("/book/<int:book_id>/edit", methods=["GET", "POST"])
-def edit_book(book_id):
-    db = get_db()
-    existing = db.execute("SELECT * FROM books WHERE id = ?", (book_id,)).fetchone()
-    if existing is None:
-        return "<h1>Book not found</h1><p><a href='/'>Back to BookHaven</a></p>", 404
-
-    if request.method == "POST":
-        data, errors = validate_book_form(request.form)
-        if errors:
-            for error in errors:
-                flash(error, "error")
-            data["id"] = book_id
-            return render_template(
-                "book_form.html",
-                site_name=SITE_NAME,
-                genres=GENRES,
-                mode="edit",
-                book=data,
-            ), 400
-
-        db.execute(
-            """
-            UPDATE books
-            SET title = ?, author = ?, genre = ?, year = ?, rating = ?, description = ?
-            WHERE id = ?
-            """,
-            (
-                data["title"],
-                data["author"],
-                data["genre"],
-                data["year"],
-                data["rating"],
-                data["description"],
-                book_id,
-            ),
-        )
-        db.commit()
-        flash(f'Updated "{data["title"]}".', "success")
-        return redirect(url_for("book_details", book_id=book_id))
-
-    return render_template(
-        "book_form.html",
-        site_name=SITE_NAME,
-        genres=GENRES,
-        mode="edit",
-        book=existing,
-    )
-
-
-# ---------- DELETE: Remove a Book ----------
-@app.route("/book/<int:book_id>/delete", methods=["POST"])
-def delete_book(book_id):
-    db = get_db()
-    existing = db.execute("SELECT title FROM books WHERE id = ?", (book_id,)).fetchone()
-    if existing is None:
-        flash("Book not found.", "error")
-    else:
-        db.execute("DELETE FROM books WHERE id = ?", (book_id,))
-        db.commit()
-        flash(f'Removed "{existing["title"]}" from BookHaven.', "success")
-    return redirect(url_for("home") + "#explore")
 
 
 @app.route("/about")

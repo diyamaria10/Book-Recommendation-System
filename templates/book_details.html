@@ -84,6 +84,10 @@
         </div>
 
         <p class="details-desc">&ldquo;{{ book.description }}&rdquo;</p>
+        {% if overviews.get(book.title) %}
+  <h3>Overview</h3>
+  <p>{{ overviews.get(book.title) }}</p>
+{% endif %}
 
         {% set info = book_info.get(book.title) %}
 {% if info %}
@@ -95,15 +99,6 @@
         <div class="details-actions">
           <a class="btn btn-sage" href="/genre/{{ book.genre }}#explore">More {{ book.genre }}</a>
           <a class="btn btn-blush" href="/surprise">Surprise me again</a>
-          <a class="btn btn-white" href="/book/{{ book.id }}/edit">Edit book</a>
-          <form
-            method="POST"
-            action="/book/{{ book.id }}/delete"
-            onsubmit="return confirm('Remove this book from BookHaven?');"
-            style="margin:0;"
-          >
-            <button class="btn btn-danger" type="submit">Delete</button>
-          </form>
         </div>
       </div>
     </article>
