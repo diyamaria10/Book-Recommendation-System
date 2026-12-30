@@ -173,6 +173,17 @@ def validate_book_form(form):
     return data, errors
 
 
+def sort_books(books):
+    """Sort the books using the ?sort= value in the address."""
+    sort = request.args.get("sort", "")
+    if sort == "rating":
+        return sorted(books, key=lambda b: b["rating"], reverse=True)
+    if sort == "newest":
+        return sorted(books, key=lambda b: b["year"], reverse=True)
+    if sort == "title":
+        return sorted(books, key=lambda b: b["title"])
+    return books  # no choice made, keep the usual order
+
 # ---------- READ: Homepage ----------
 @app.route("/")
 def home():
