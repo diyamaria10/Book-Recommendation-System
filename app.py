@@ -2,7 +2,7 @@ import random
 import sqlite3
 from pathlib import Path
 
-from flask import Flask, flash, g, redirect, render_template, request, url_for
+from flask import Flask, flash, g, redirect, render_template, request,session, url_for
 from book_info import BOOK_INFO
 from overviews import OVERVIEWS
 
@@ -325,7 +325,37 @@ def surprise_book():
         recommendations=get_recommendations(db, book),
     )
 
+@app.route("/saved")
+def saved_books():
+    db = get_db()
+    books = []
+    for book_id in session.get("saved", []):
+        book = db.execute("SELECT * FROM books WHERE id = ?", (book_id,)).fetchone()
+        if book is not None:
+            books.append(book)
+    return render_template("saved.html", site_name=SITE_NAME, books=books)
 
+
+@app.route("/save/<int:book_id>", methods=["POST"])
+def toggle_saved(book_id):
+    db = get_db()
+    book = db.execute("SELECT * FROM books WHERE id = ?", (book_id,)).fetchone()
+    if book is None:
+        return "<h1>Book not found</h1>", 404
+
+    saved = session.get("saved", [])
+    if book_id in saved:
+        saved.remove(book_id)
+        flash(f"Removed {book['title']} from your saved books.", "success")
+    else:
+        saved.append(book_id)
+        flash(f"Saved {book['title']} for later.", "success")
+    session["saved"] = saved
+    session.permanent = True
+
+    if request.form.get("next") == "saved":
+        return redirect(url_for("saved_books"))
+    return redirect(url_for("book_details", book_id=book_id))
 
 @app.route("/about")
 def about():

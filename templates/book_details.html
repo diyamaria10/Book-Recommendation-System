@@ -36,6 +36,7 @@
         <li><a href="/">Home</a></li>
         <li><a href="/#explore">Explore Books</a></li>
         <li><a href="/#genres">Genres</a></li>
+        <li><a href="/saved">Saved</a></li>
       </ul>
 
       <div class="nav-right">
@@ -99,6 +100,11 @@
         <div class="details-actions">
           <a class="btn btn-sage" href="/genre/{{ book.genre }}#explore">More {{ book.genre }}</a>
           <a class="btn btn-blush" href="/surprise">Surprise me again</a>
+          <form action="{{ url_for('toggle_saved', book_id=book.id) }}" method="POST" style="margin:0;">
+  <button class="btn btn-white" type="submit">
+    {{ "Remove from saved" if book.id in session.get("saved", []) else "Save for later" }}
+  </button>
+</form>
         </div>
       </div>
     </article>
